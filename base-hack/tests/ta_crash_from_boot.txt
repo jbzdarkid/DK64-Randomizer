@@ -1,0 +1,69 @@
+# Tag Anywhere crash (issue #2236), from power-on, no savestates. Controller polls (~VIs) from boot.
+# ROM: python base-hack/tests/gen_repro_rom.py --name ta-attic-start-autoskip --start-exit ForestMainToAttic
+#      (seed 64064, Tag Anywhere, auto cutscene skips, start in Lanky's attic; run it with a stock-zlib Python, e.g. 3.13)
+# Run: python base-hack/tests/pj64_repro.py run --rom <that ROM> --script base-hack/tests/ta_crash_from_boot.txt --name ta-crash
+# Unfixed: thread 3 faults in inflate's huft_build (PC 0x800015C8) at frame 1419 (snapshot at poll 1436).
+
+# Boot: mash START through the intro, then A through the file menu; DK spawns in the attic.
+0 buttons none
+100 buttons START
+103 buttons none
+150 buttons START
+153 buttons none
+200 buttons START
+203 buttons none
+250 buttons START
+253 buttons none
+300 buttons A
+303 buttons none
+350 buttons A
+353 buttons none
+400 buttons A
+403 buttons none
+450 buttons A
+453 buttons none
+500 buttons A
+503 buttons none
+550 buttons A
+553 buttons none
+600 buttons A
+603 buttons none
+650 buttons A
+653 buttons none
+700 buttons A
+703 buttons none
+750 buttons A
+753 buttons none
+800 buttons A
+803 buttons none
+850 buttons A
+853 buttons none
+
+# Walk DK onto the Lanky slam switch (two stick legs).
+1103 buttons none x=-68 y=-42
+1191 buttons none
+1198 buttons none x=-33 y=73
+1220 buttons none
+
+# Tag to Lanky, jump + slam the switch, then quick-tag through the end of the cutscene while airborne.
+1301 buttons DR         # tag right (Diddy)
+1303 buttons none
+1309 buttons DR         # tag right (Lanky)
+1311 buttons none
+1328 buttons A          # jump
+1334 buttons none
+1337 buttons Z          # slam the switch -> cutscene, auto-skipped
+1340 buttons none
+1421 buttons DL         # tag left (Diddy)
+1424 buttons none
+1427 buttons A          # jump
+1430 buttons none
+1433 buttons DL         # tag left (DK) in the frame the cutscene's camera focus point deletes itself
+1434 buttons none
+
+# Snapshots: stale gCurrentActorPointer over a queued texture buffer, then the crash.
+1435 slot 1
+1435 savestate
+1436 slot 2
+1436 savestate
+1440 exit

@@ -1,0 +1,14 @@
+LIBRARY headless_audio
+EXPORTS
+    AiDacrateChanged
+    AiLenChanged
+    AiReadLength
+    CloseDLL
+    DllAbout
+    DllConfig
+    DllTest
+    GetDllInfo
+    InitiateAudio
+    ProcessAList
+    RomClosed
+    RomOpen

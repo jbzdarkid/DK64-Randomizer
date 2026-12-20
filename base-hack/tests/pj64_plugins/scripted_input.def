@@ -1,0 +1,17 @@
+LIBRARY scripted_input
+EXPORTS
+    CloseDLL
+    ControllerCommand
+    DllAbout
+    DllConfig
+    DllTest
+    GetDllInfo
+    GetKeys
+    InitiateControllers
+    PluginLoaded
+    ReadController
+    RomClosed
+    RomOpen
+    RumbleCommand
+    WM_KeyDown
+    WM_KeyUp

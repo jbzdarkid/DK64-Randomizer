@@ -1,0 +1,22 @@
+LIBRARY headless_video
+EXPORTS
+    CaptureScreen
+    ChangeWindow
+    CloseDLL
+    DllAbout
+    DllConfig
+    DllTest
+    DrawScreen
+    GetDllInfo
+    InitiateGFX
+    MoveScreen
+    PluginLoaded
+    ProcessDList
+    ProcessRDPList
+    RomClosed
+    RomOpen
+    ShowCFB
+    SoftReset
+    UpdateScreen
+    ViStatusChanged
+    ViWidthChanged
